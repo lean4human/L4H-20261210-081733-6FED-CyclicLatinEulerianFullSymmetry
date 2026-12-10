@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081733-6FED-CyclicLatinEulerianFullSymmetry",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $E_n^c(k)$ for the cyclic Latin Eulerian number of a column-ascent vector $k$. Does $E_n^c(k\\circ\\sigma)=E_n^c(k)$ hold for every $n\\ge 1$, every $k\\in\\{0,\\ldots,n-1\\}^n$, and every permutation $\\sigma$ of the column indices? Remark 3.9 reports full symmetry on the basis of computations for $n\\le 5$ and asks what explains it.",
+          "title": "Are the cyclic Latin Eulerian numbers fully symmetric?",
+          "value": "Full symmetry would make the count depend only on the multiset of column ascent counts. The question asks whether the symmetry of cyclic shifts extends to all permutations in the joint distribution of column ascents."
+        },
+        "zh": {
+          "statement": "记 $E_n^c(k)$ 为列上升向量 $k$ 对应的循环拉丁欧拉数。对每个 $n\\ge 1$、每个 $k\\in\\{0,\\ldots,n-1\\}^n$ 以及列指标的任意排列 $\\sigma$，是否都有 $E_n^c(k\\circ\\sigma)=E_n^c(k)$？备注 3.9 根据 $n\\le 5$ 的计算报告了完全对称性，并询问其成因。",
+          "title": "循环拉丁欧拉数是否具有完全对称性？",
+          "value": "若完全对称性成立，计数就只依赖各列上升次数构成的多重集。此题询问，列上升次数联合分布的循环移位对称性能否推广到任意列排列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madjid Mirzavaziri",
+          "Daniel Yaqubi"
+        ],
+        "locator": "§3, Remark 3.9, p. 5, “Computational observation” and the open question in its final sentence.",
+        "path": "README.md",
+        "prior_credit": "Mirzavaziri and Yaqubi reported the full-symmetry observation in Remark 3.9 and proved cyclic-shift symmetry in Proposition 4.6. TrureTuring formally refuted full symmetry, with failure already at order four and in fact at every order at least four.",
+        "revision": "039bf4dbd9cb5cc3c9184bc831314fb5cf096f6c",
+        "sha256": "7c3fa6bcfd33bbe92c0eb448ca6011226f8d071acdec06b13e67f94a6efaeaf1"
+      },
+      "state": "preparing",
+      "target_digest": "c6b74d5000c48965bdb2d6446fcbf0711c864eed4ebbfbbacfc0f4d5adf54461"
+    }
+  }
 }
