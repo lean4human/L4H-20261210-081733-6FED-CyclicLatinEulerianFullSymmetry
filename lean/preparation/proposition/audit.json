@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the two input functions on the empty finite ordinal coincide. For positive order, a component above the bound survives permutation and forces both counts to vanish.",
+      "clause": "full-symmetry-question",
+      "conclusion": "The frozen proposition asserts the positive universal equality. The fixed theorem with type negation of claim refutes it at order four and answers the underlying question in the negative.",
+      "definitions": "The cyclic Latin Eulerian number counts those row permutations whose ascent count equals the vector at each column. The symmetric group acts by composition on the vector.",
+      "dependencies": "The statement uses Section 2 and Remark 3.9. It requires neither the cyclic-shift proposition nor the upstream refutation as an assumption.",
+      "hypotheses": "The source assumes positive order and admissible components between zero and the order minus one. The reported computation through order five is evidence cited by the authors.",
+      "nonvacuity": "The refutation separates an attained vector from a permuted vector with zero count at order four within the original admissible domain.",
+      "quantifiers": "The asserted invariance ranges over every positive order, every bounded ascent vector, and every permutation of the column indices. Lean extends the order and vector domains by trivial cases.",
+      "scope_and_credit": "Mirzavaziri and Yaqubi posed the open question about the reported full symmetry. The fixed Trureturing declaration is later credit for the refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero there are no entries to evaluate. At order one the sole entry has residue zero and the row permutation is unique.",
+      "clause": "row-reordered-square",
+      "conclusion": "The frozen function assigns exactly the source square entry to each row and column after relabeling the source indices from zero.",
+      "definitions": "Row i of the square is row pi of i of the standard cyclic square. The entry is the sum of that row label and the column index reduced to its least nonnegative residue.",
+      "dependencies": "The construction is the modular entry formula in Section 2 on page two. Its Lean arithmetic is the addition of finite ordinals.",
+      "hypotheses": "The row reordering is a bijection. Lean implements the modular sum in Fin n, preserving the representative order used for later comparisons.",
+      "nonvacuity": "For every positive order the identity row permutation is available and gives the standard cyclic Latin square.",
+      "quantifiers": "For each order and row permutation, every row and every column has an entry. Both indices and the permutation values belong to the finite ordinal.",
+      "scope_and_credit": "The source authors restrict to row reorderings of the single cyclic square. The definition keeps that family throughout the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the filter is empty. For positive order the filter has at most the order minus one elements, furnishing the vector bound.",
+      "clause": "column-ascent",
+      "conclusion": "Lean counts precisely the comparisons from each eligible row to its next row. The final row is excluded as a starting index.",
+      "definitions": "A column ascent is the strict increase between entries in top-to-bottom adjacent rows. The finite set cardinality counts the starting indices of these increases.",
+      "dependencies": "Section 2 names the statistic and its next-page adjacent-row identity counts ascents between successive rows. The frozen filter implements that convention.",
+      "hypotheses": "The predicate requires the successor index to be below the order and uses the strict order on the least nonnegative representatives.",
+      "nonvacuity": "At order two the identity square has residues zero then one in its first column and contributes one ascent there.",
+      "quantifiers": "The predicate considers each possible initial row index in one fixed column and filters to indices with a successor.",
+      "scope_and_credit": "The ascent statistic follows the original paper's column convention and belongs to the definition of the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the sole permutation of the empty index set meets the vacuous column condition. An out-of-range count yields an empty fiber in positive order.",
+      "clause": "cyclic-latin-eulerian-number",
+      "conclusion": "The definition returns the number of row permutations with all requested column counts, retaining the placement of each count.",
+      "definitions": "The finite cardinality is the size of the fiber of permutations with the given complete ascent vector, as in Definition 2.1.",
+      "dependencies": "The finite filter uses the square entry and strict adjacent-row ascent definitions. Its mathematical source is Definition 2.1 on page two.",
+      "hypotheses": "Each row permutation is taken in the cyclic row-reordered family. In positive order, the identical counts of individual columns determine the exact input vector.",
+      "nonvacuity": "Every row permutation contributes to the fiber of its own ascent vector, so some fiber is nonempty at every order.",
+      "quantifiers": "Lean ranges over every row permutation once and imposes the required count at all columns simultaneously.",
+      "scope_and_credit": "The original authors define the cyclic count and distinguish it from the count over the full family of Latin squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The action at order zero or one fixes every vector. Composition with the identity also fixes every vector at every order.",
+      "clause": "coordinate-permutation",
+      "conclusion": "The equality compares the counts for the exact permuted vector and original vector. This is the full-invariance premise of Remark 3.9.",
+      "definitions": "The new value at a column is the original vector evaluated at the image of that column, exactly as ordinary function composition.",
+      "dependencies": "The action uses the finite index permutation and function composition, with no numerical small-order restriction on the assertion.",
+      "hypotheses": "A column permutation is bijective, so it preserves the multiset of components and preserves whether the vector satisfies the range bound.",
+      "nonvacuity": "The fixed order-four counterexample uses a column transposition that changes an attainable vector into one with an empty fiber.",
+      "quantifiers": "The column-index permutation ranges over the full symmetric group on the finite ordinal of the given order.",
+      "scope_and_credit": "The paper proves invariance for cyclic shifts in Proposition 4.6 and reports broader symmetry in Remark 3.9. The latter is the scope of the cited refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc6297780edc8a6c1f3f35c950706997933bf8fb317cfd140086b1fda5b1b928",
+  "repository": "lean4human/L4H-20261210-081733-6FED-CyclicLatinEulerianFullSymmetry",
+  "reviewer_operation": "site-review-dPm9jgnfIjJw-6e06AdKFRXa_crEtF2mc5KilmRiDdY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses jointly cover the full-symmetry assertion underlying the authors' explicit request for an explanation, the row-reordered cyclic family, the strict column ascent statistic, the exact vector count, and the action of a column permutation. Relabeling indices and adding automatically true boundary cases preserve the assertion. Remark 3.9 supplies the original question, while Definition 2.1 supplies the count. The paper's result on cyclic shifts and its reported small-order computations explain the context. Open Problem 7.9 separately asks for a directed difference inventory formula.",
+  "source_digest": "7c3fa6bcfd33bbe92c0eb448ca6011226f8d071acdec06b13e67f94a6efaeaf1",
+  "target_id": "proposition"
+}
