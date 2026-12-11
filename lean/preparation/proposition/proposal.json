@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $E_n^c(k)$ for the cyclic Latin Eulerian number of a column-ascent vector $k$. Does $E_n^c(k\\circ\\sigma)=E_n^c(k)$ hold for every $n\\ge 1$, every $k\\in\\{0,\\ldots,n-1\\}^n$, and every permutation $\\sigma$ of the column indices? Remark 3.9 reports full symmetry on the basis of computations for $n\\le 5$ and asks what explains it.",
+      "id": "full-symmetry-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ (k : Fin n → ℕ) (σ : Equiv.Perm (Fin n)),\n    cyclicLatinEulerianNumber n (k ∘ σ) = cyclicLatinEulerianNumber n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index rows and columns by $\\{0,\\ldots,n-1\\}$. For a permutation $\\pi$ of this set, let $L_\\pi(i,c)=(\\pi(i)+c)\\bmod n$, taking the least nonnegative residue.",
+      "id": "row-reordered-square",
+      "lean_fragment": "cyclicColumnAscents n (fun i j => π i + j) c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An ascent in column $c$ is an index $i$ with $0\\le i<n-1$ and $L_\\pi(i,c)<L_\\pi(i+1,c)$.",
+      "id": "column-ascent",
+      "lean_fragment": "((Finset.range n).filter (fun i =>\n    ∃ (h : i + 1 < n), L ⟨i, by omega⟩ c < L ⟨i + 1, h⟩ c)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $E_n^c(k)$ counts the permutations $\\pi$ for which the ascent count in every column $c$ equals $k_c$.",
+      "id": "cyclic-latin-eulerian-number",
+      "lean_fragment": "(Finset.univ.filter (fun π : Equiv.Perm (Fin n) =>\n    ∀ c, cyclicColumnAscents n (fun i j => π i + j) c = k c)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rearranged vector has coordinates $(k\\circ\\sigma)_c=k_{\\sigma(c)}$.",
+      "id": "coordinate-permutation",
+      "lean_fragment": "cyclicLatinEulerianNumber n (k ∘ σ) = cyclicLatinEulerianNumber n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-039bf4dbd9cb5cc3c9184bc831314fb5cf096f6c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the full symmetry asserted by the authors. The cited formal refutation supplies a vector at order four whose count changes when its column coordinates are permuted.",
+      "credit": "Madjid Mirzavaziri and Daniel Yaqubi raised the question in Remark Three dot Nine of their 2026 paper and proved invariance under cyclic shifts. Trureturing later supplied the formal refutation of full symmetry.",
+      "motivation": "The joint distribution records how often each exact vector of column ascent counts occurs among row reorderings of the cyclic Latin square. The authors reported computational evidence for full symmetry and asked for its mechanism.",
+      "statement": "Write $E_n^c(k)$ for the cyclic Latin Eulerian number of a column-ascent vector $k$. Does $E_n^c(k\\circ\\sigma)=E_n^c(k)$ hold for every $n\\ge 1$, every $k\\in\\{0,\\ldots,n-1\\}^n$, and every permutation $\\sigma$ of the column indices? Remark 3.9 reports full symmetry on the basis of computations for $n\\le 5$ and asks what explains it.",
+      "title": "Are the cyclic Latin Eulerian numbers fully symmetric?"
+    },
+    "zh": {
+      "contribution": "冻结命题表达原作者所称的完全对称性。所引形式化否证在四阶给出一个列上升次数向量，置换其列坐标会改变计数。",
+      "credit": "Madjid Mirzavaziri 和 Daniel Yaqubi 在二零二六年论文的备注三点九提出该问题，并证明了循环移位不变性。Trureturing 后来给出了完全对称性的形式化否证。",
+      "motivation": "列上升次数的联合分布记录每个指定向量在循环拉丁方的行重排中出现的次数。原作者报告了完全对称性的计算观察，并询问背后的机制。",
+      "statement": "记 $E_n^c(k)$ 为列上升向量 $k$ 对应的循环拉丁欧拉数。对每个 $n\\ge 1$、每个 $k\\in\\{0,\\ldots,n-1\\}^n$ 以及列指标的任意排列 $\\sigma$，是否都有 $E_n^c(k\\circ\\sigma)=E_n^c(k)$？备注 3.9 根据 $n\\le 5$ 的计算报告了完全对称性，并询问其成因。",
+      "title": "循环拉丁欧拉数是否具有完全对称性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081733-6FED-CyclicLatinEulerianFullSymmetry",
+  "review_scope": {
+    "boundary_cases": "At order zero the input functions from the empty index set coincide. At order one there is one column and its ascent count is zero. For positive order, any input component above the ascent bound forces both counts to be zero because a permutation preserves the presence of that component.",
+    "correspondence": {
+      "conclusion": "For all column permutations, the count at the vector composed with the permutation equals the count at the original vector.",
+      "correspondence": "Row and column indices are relabeled by finite ordinals. Addition in Fin gives the least nonnegative residue, and both counts require equality at every column.",
+      "definitions": "Section 2 defines the modular row-reordered square and Definition 2.1 counts permutations with a prescribed vector of adjacent-row column ascents. The Lean definitions implement both operations.",
+      "hypotheses": "The source assumes positive order and a vector with every component from zero through the order minus one. Lean extends both domains using automatically true cases.",
+      "reviewer": "site-review-dPm9jgnfIjJw-6e06AdKFRXa_crEtF2mc5KilmRiDdY",
+      "scope": "The computational bound concerns the reported evidence. The target captures the unrestricted full-symmetry premise. Proposition 4.6 establishes the cyclic subgroup case.",
+      "source_statement": "Remark 3.9 of arXiv:2609.28808v1 asserts full symmetry from reported computations and asks for its mechanism. The frozen proposition tests the equality that the mechanism would need to explain."
+    },
+    "dependencies": "Target.lean uses Mathlib finite ordinals, permutations, and finite set cardinality. The original question and definitions come from Remark 3.9 and Section 2 of the source paper. The separate solution cites the fixed Trureturing refutation.",
+    "domains": "The order and counts are natural numbers. Rows, columns, and symbols are finite ordinals of the given order. Row reorderings and column reorderings are permutations of that index set.",
+    "nonvacuity": "The fixed refutation supplies a realized ascent vector and an unrealized permuted vector at order four, inside the paper domain.",
+    "preparer": "site-publication-039bf4dbd9cb5cc3c9184bc831314fb5cf096f6c",
+    "reviewer": "site-review-dPm9jgnfIjJw-6e06AdKFRXa_crEtF2mc5KilmRiDdY",
+    "source_sha256": "7c3fa6bcfd33bbe92c0eb448ca6011226f8d071acdec06b13e67f94a6efaeaf1",
+    "target_digest": "c6b74d5000c48965bdb2d6446fcbf0711c864eed4ebbfbbacfc0f4d5adf54461"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madjid Mirzavaziri",
+      "Daniel Yaqubi"
+    ],
+    "locator": "§3, Remark 3.9, p. 5, “Computational observation” and the open question in its final sentence.",
+    "path": "README.md",
+    "prior_credit": "Mirzavaziri and Yaqubi reported the full-symmetry observation in Remark 3.9 and proved cyclic-shift symmetry in Proposition 4.6. TrureTuring formally refuted full symmetry, with failure already at order four and in fact at every order at least four.",
+    "revision": "039bf4dbd9cb5cc3c9184bc831314fb5cf096f6c",
+    "sha256": "7c3fa6bcfd33bbe92c0eb448ca6011226f8d071acdec06b13e67f94a6efaeaf1"
+  },
+  "source_digest": "7c3fa6bcfd33bbe92c0eb448ca6011226f8d071acdec06b13e67f94a6efaeaf1",
+  "sources": {
+    "README.md": {
+      "sha256": "7c3fa6bcfd33bbe92c0eb448ca6011226f8d071acdec06b13e67f94a6efaeaf1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def cyclicColumnAscents (n : ℕ) (L : Fin n → Fin n → Fin n) (c : Fin n) : ℕ :=\n  ((Finset.range n).filter (fun i =>\n    ∃ (h : i + 1 < n), L ⟨i, by omega⟩ c < L ⟨i + 1, h⟩ c)).card\n\nprivate def cyclicLatinEulerianNumber (n : ℕ) (k : Fin n → ℕ) : ℕ :=\n  (Finset.univ.filter (fun π : Equiv.Perm (Fin n) =>\n    ∀ c, cyclicColumnAscents n (fun i j => π i + j) c = k c)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ (k : Fin n → ℕ) (σ : Equiv.Perm (Fin n)),\n    cyclicLatinEulerianNumber n (k ∘ σ) = cyclicLatinEulerianNumber n k\n",
+    "state": "preparing",
+    "target_digest": "c6b74d5000c48965bdb2d6446fcbf0711c864eed4ebbfbbacfc0f4d5adf54461"
+  },
+  "target_id": "proposition"
+}
