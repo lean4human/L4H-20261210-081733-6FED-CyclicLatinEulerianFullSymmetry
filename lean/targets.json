@@ -24,6 +24,30 @@
           "value": "若完全对称性成立，计数就只依赖各列上升次数构成的多重集。此题询问，列上升次数联合分布的循环移位对称性能否推广到任意列排列。"
         }
       },
+      "review": {
+        "boundary_cases": "At order zero the input functions from the empty index set coincide. At order one there is one column and its ascent count is zero. For positive order, any input component above the ascent bound forces both counts to be zero because a permutation preserves the presence of that component.",
+        "correspondence": {
+          "conclusion": "For all column permutations, the count at the vector composed with the permutation equals the count at the original vector.",
+          "correspondence": "Row and column indices are relabeled by finite ordinals. Addition in Fin gives the least nonnegative residue, and both counts require equality at every column.",
+          "definitions": "Section 2 defines the modular row-reordered square and Definition 2.1 counts permutations with a prescribed vector of adjacent-row column ascents. The Lean definitions implement both operations.",
+          "hypotheses": "The source assumes positive order and a vector with every component from zero through the order minus one. Lean extends both domains using automatically true cases.",
+          "reviewer": "site-review-dPm9jgnfIjJw-6e06AdKFRXa_crEtF2mc5KilmRiDdY",
+          "scope": "The computational bound concerns the reported evidence. The target captures the unrestricted full-symmetry premise. Proposition 4.6 establishes the cyclic subgroup case.",
+          "source_statement": "Remark 3.9 of arXiv:2609.28808v1 asserts full symmetry from reported computations and asks for its mechanism. The frozen proposition tests the equality that the mechanism would need to explain."
+        },
+        "dependencies": "Target.lean uses Mathlib finite ordinals, permutations, and finite set cardinality. The original question and definitions come from Remark 3.9 and Section 2 of the source paper. The separate solution cites the fixed Trureturing refutation.",
+        "domains": "The order and counts are natural numbers. Rows, columns, and symbols are finite ordinals of the given order. Row reorderings and column reorderings are permutations of that index set.",
+        "evidence": {
+          "audit_sha256": "789b51248aa9079861ae21afb08fd858b281d5b01a355b130268157637e8e379",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc6297780edc8a6c1f3f35c950706997933bf8fb317cfd140086b1fda5b1b928"
+        },
+        "nonvacuity": "The fixed refutation supplies a realized ascent vector and an unrealized permuted vector at order four, inside the paper domain.",
+        "preparer": "site-publication-039bf4dbd9cb5cc3c9184bc831314fb5cf096f6c",
+        "reviewer": "site-review-dPm9jgnfIjJw-6e06AdKFRXa_crEtF2mc5KilmRiDdY",
+        "source_sha256": "7c3fa6bcfd33bbe92c0eb448ca6011226f8d071acdec06b13e67f94a6efaeaf1",
+        "target_digest": "c6b74d5000c48965bdb2d6446fcbf0711c864eed4ebbfbbacfc0f4d5adf54461"
+      },
       "source": {
         "authors": [
           "Madjid Mirzavaziri",
@@ -35,7 +59,7 @@
         "revision": "039bf4dbd9cb5cc3c9184bc831314fb5cf096f6c",
         "sha256": "7c3fa6bcfd33bbe92c0eb448ca6011226f8d071acdec06b13e67f94a6efaeaf1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6b74d5000c48965bdb2d6446fcbf0711c864eed4ebbfbbacfc0f4d5adf54461"
     }
   }
